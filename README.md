@@ -3,7 +3,7 @@
 The night and the day, from the Swedish infantry gathering at dusk on 7 July
 to the beaten army leaving its baggage southward the next evening: part of
 [World at War](https://matsakelarsson.github.io/world-at-war/#/war/great-northern-war/5),
-where it opens from the Great Northern War's step "Poltava".
+where it opens from the Great Northern War's step "Disaster at Poltava".
 
 **Site:** https://matsakelarsson.github.io/waw-battle-poltava-1709/
 (`#/t/09:00+1/follow/charles` is the king's litter smashed as the army breaks).
