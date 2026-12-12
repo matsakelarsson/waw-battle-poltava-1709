@@ -1,0 +1,92 @@
+{
+ "image": "ru-1819-1.jpg",
+ "source": "\"План сражению при Полтаве ... 27 Июня 1709 года / Plan de la bataille de Poltawa\", sheet 1 of 2, in D. P. Buturlin, Военная история походов россиян в XVIII столетии, part 1 (St Petersburg 1819), engraved at the General Staff depot; BnF GE C-10882 (1), Gallica btv1b53102934m; Wikimedia Commons, public domain. Downloaded at 3840 x 3885 px (Special:FilePath width 4000).",
+ "note": "North is to the right and a little up (sheet 2's arrow); the Vorskla runs along the foot of the sheet. A topographic plan (ravines, woods, villages, the floodplain) with the 1709 works drawn on it, made 110 years after the battle. Control points are churches and village middles; villages and their churches have moved since, so each is worth 200-400 m. The monastery is the one sure point.",
+ "control": [
+  {
+   "name": "Krestovozdvyzhenskyi monastery, cathedral",
+   "px": [
+    1355,
+    1862
+   ],
+   "lonlat": [
+    34.57705,
+    49.59563
+   ],
+   "ref": "OSM way 338170933 (built 1689-1709)"
+  },
+  {
+   "name": "Poltava old fortress (Ivanova hora), middle",
+   "px": [
+    955,
+    1600
+   ],
+   "lonlat": [
+    34.5665,
+    49.5822
+   ],
+   "ref": "Uspenskyi cathedral OSM relation 1594030 and the White Arbour way 165189776 (Podil bastion), between them"
+  },
+  {
+   "name": "Yakovtsy church",
+   "px": [
+    2302,
+    1883
+   ],
+   "lonlat": [
+    34.57399,
+    49.62549
+   ],
+   "ref": "Dalni Yakivtsi, OSM way 1426440837 (middle): the old village on the edge above the Vorskla (Yakivtsi proper, way 1426449924, has spread west over the plateau); the church is gone"
+  },
+  {
+   "name": "Malye Budyshchi church",
+   "px": [
+    3083,
+    625
+   ],
+   "lonlat": [
+    34.5239,
+    49.6422
+   ],
+   "ref": "Mali Budyshcha, OSM way 1426635820 (middle); the church is gone"
+  },
+  {
+   "name": "Krutoi Bereg church",
+   "px": [
+    1630,
+    2525
+   ],
+   "lonlat": [
+    34.614,
+    49.6181
+   ],
+   "ref": "Krutyi Bereh, OSM way 1429577633 (middle); left out: today's Krutyi Bereh lies 3.6 km from the monastery, the plan's village 2.4 km (scale from the other points), so the name has moved or the plan squeezed the floodplain",
+   "skip": true
+  },
+  {
+   "name": "Semenovka, village middle",
+   "px": [
+    3420,
+    2380
+   ],
+   "lonlat": [
+    34.5916,
+    49.6688
+   ],
+   "ref": "Sem'ianivka, OSM way 1565206231 (middle)"
+  },
+  {
+   "name": "Osmachki (Takhtaulove), south end at the sheet edge",
+   "px": [
+    3480,
+    720
+   ],
+   "lonlat": [
+    34.53,
+    49.6585
+   ],
+   "ref": "Takhtaulove, OSM relation 18694819: its south end where the Pobyvanka valley (OSM stream ways 777663522-26) runs through it; rough (the sheet cuts the village)"
+  }
+ ]
+}

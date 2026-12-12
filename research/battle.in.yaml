@@ -1,0 +1,214 @@
+id: poltava-1709
+name: Battle of Poltava
+war: great-northern-war
+step: 5
+start: 1709-07-07T20:30
+end: 1709-07-08T20:30
+view:
+  center: [34.5380, 49.6280]
+  size_km: [10, 13.5]
+sides:
+  - { id: se, name: Swedes and Mazepa's Cossacks, ink: blue, polities: [sweden] }
+  - { id: ru, name: Russians, ink: purple, polities: [russia] }
+terrain:
+  relief:
+    base_smoothing_m: 60
+    exaggeration: 2
+    contour_interval_m: 5
+    resolution_m: 15
+    margin: [0.25, 0.23]
+    elevation:
+      grid: research/downloads/topo-dtm
+      source: "GEDTM30 v1.2 (OpenLandMap; Ho, Hengl et al. 2025), bare earth at 1 arc-second, CC BY 4.0 (research/dem.mjs)"
+    exclude:
+@@EXCLUDES@@
+    landforms:
+      - { kind: valley, name: "Gully", line: [[34.5620, 49.6318], [34.5650, 49.6310], [34.5695, 49.6300], [34.5700, 49.6280]], depth_m: 8, width_m: 30, source: "Lewenhaupt via Artamonov 2020 p. 398; Artamonov p. 386 (topography.md 2.3)", estimate: true, why: "The gully before the camp's south front, its head now filled by the railway cutting; put back at the head of the Yakivchanskyi yar" }
+  ground:
+    default: { kind: pasture, text: "A dry loess plain, nearly flat, grazed bare and trodden by ten weeks of siege and foraging: open, firm and dusty going, with bushes and the odd group of trees in the clearing between the woods.", source: "Englund 1988 via sv Wikipedia; Artamonov 2020 p. 378 (topography.md 5)", estimate: true, why: "No source describes the field crop by crop; the open ground is drawn as grazed steppe" }
+    areas:
+@@AREAS@@
+  features:
+@@FEATURES@@
+
+units:
+@@UNITS@@
+
+people:
+@@PEOPLE@@
+
+moments:
+  - t: 1709-07-07T20:30
+    title: Dusk before Poltava
+    view: { center: [34.5400, 49.6140], size_km: [8, 9] }
+    body:
+      - "Saturday 7 July 1709 (27 June by the Russian calendar, 28 June by the Swedish). Since May the Swedish army of Charles XII has besieged Poltava, a small earth-and-timber fortress on a bluff over the Vorskla, deep in the Cossack Hetmanate. The army is far from home, short of powder and food, and the Cossacks of Hetman Mazepa who went over to it brought fewer men than he promised."
+      - "Peter I has brought the Russian army across the Vorskla and on the night of 6 July dug a fortified camp at Yakovtsy, five kilometres north of the town, with its back on the bluff. Across the clearing between two woods that leads to it, six redoubts block the way; four more are being dug forward of them tonight."
+      - "Charles, shot in the foot on 27 June, cannot ride. He has given the command on the field to Field Marshal Rehnskiöld: a night march, a dash through the redoubts at dawn, and battle before the Russians can form. At dusk the infantry gathers in four columns west of Pavlenki, with the king carried before it in a litter slung between two horses."
+    facts:
+      - [Swedes in the attack, "8,170 foot in 18 battalions and 7,800 horse in 109 squadrons, with 4 guns (Swedish General Staff, 1919)"]
+      - [Russians, "about 42 battalions and 17 regiments of dragoons in the field, 4,700 men in the redoubts, nine battalions in the camp; some 70 guns in the battle line"]
+      - [Sunset, "20:07 (local mean time); new moon"]
+  - t: 1709-07-07T23:00
+    title: Roused in the dark
+    view: { center: [34.5367, 49.6060], size_km: [4, 3.4] }
+    body:
+      - "The men have dozed in their ranks. Toward eleven they are roused, and there is confusion: Rehnskiöld and Lewenhaupt quarrel, and the battalions say their prayers. The cavalry is still coming up from its camp near Rybtsy."
+  - t: 1709-07-08T01:00
+    title: The night march
+    view: { center: [34.5367, 49.6124], size_km: [4, 3.4] }
+    body:
+      - "\"Something after midnight\" (Lyth), the columns march off, west and then north up the road toward the Russian camp, in silence. The four infantry columns lead; the cavalry follows in six. The march is about three and a half kilometres; much of the horse loses its way in the dark."
+  - t: 1709-07-08T02:30
+    title: The halt
+    view: { center: [34.5395, 49.6213], size_km: [3, 2.5] }
+    body:
+      - "About six hundred metres short of the redoubts the infantry is halted and told to sit down. Ahead the Swedes can hear axes and spades: the Russians are still digging the forward redoubts. For more than an hour the army waits for the cavalry to come up."
+  - t: 1709-07-08T03:25
+    title: The alarm
+    view: { center: [34.5395, 49.6213], size_km: [3, 2.5] }
+    body:
+      - "In the first light Gyllenkrok, the quartermaster general, rides forward and sees two half-built redoubts in front of the columns. A Russian pistol shot, then drums: the Russians are awake, and their horse mounts and comes forward into the gaps between the redoubts. Surprise is lost."
+      - "The king, Rehnskiöld, Piper and Lewenhaupt confer by the litter and decide to go on."
+    facts:
+      - [Civil dawn, "03:18"]
+  - t: 1709-07-08T04:00
+    title: Sunrise
+    view: { center: [34.5395, 49.6231], size_km: [1.8, 1.4] }
+    body:
+      - "\"We attacked the enemy just as the sun began to rise\" (Lyth). Two Västerbotten battalions under Stackelberg and Roos's Dalarna regiment storm the nearest forward redoubt; its men are \"partly cut down and partly driven off\". The second follows \"with much greater trouble and loss\" (Roos). Both were unfinished; the Russian Journal admits only these two were lost."
+    facts:
+      - [Sunrise, "04:01"]
+  - t: 1709-07-08T04:15
+    title: Horse against horse
+    view: { center: [34.5436, 49.6276], size_km: [3, 2.3] }
+    body:
+      - "Menshikov's dragoons charge into the Swedish columns between the redoubts, and the Swedish horse comes up \"trotting strongly\" on the infantry's right to meet them. For about an hour the horsemen fight with the sword in the gaps and beyond. Menshikov has two horses wounded under him and asks Peter for infantry rather than draw back; Lieutenant General Rönne is wounded. The Russians take 14 Swedish standards and colours."
+      - "On the left the Swedish horse goes \"partly through a village and partly through a wood where the trees were mostly felled\", the abatis along the Budyshchi wood."
+  - t: 1709-07-08T04:45
+    title: Through the redoubts
+    view: { center: [34.5450, 49.6260], size_km: [3, 2.3] }
+    body:
+      - "The Swedish columns pass the forward redoubts on both sides and go through the gaps in the line of six under fire from every side. Swedish accounts have Uppland and Östergötland take one of the six and Västmanland another; the Russian accounts deny that any but the two forward redoubts fell. By five the main body is through."
+      - "Roos is not. At the third forward redoubt, the \"great redoubt\", his battalions attack \"very long\" and three times without success: every man who reaches the rampart is killed. The Guard's 2nd and 3rd battalions leave him to join the right column, and he is left with six battalions and no orders."
+  - t: 1709-07-08T05:25
+    title: The camp's corner
+    view: { center: [34.5575, 49.6321], size_km: [2.5, 1.9] }
+    body:
+      - "Beyond the redoubts the Russian horse gives way. Creutz's cavalry chases it north past the camp toward the Pobyvanka; Bauer is ordered to draw his dragoons back to the right of the camp, with the high ground on his flank."
+      - "Lewenhaupt, with the Guard and the right of the infantry, goes straight on to the camp's south-west corner, across a gully and through cherry orchards, and comes, in Peter's Journal, to within 30 sazhens, about 60 metres. He believes he could storm it. But the camp's guns open, and Rehnskiöld orders him back."
+  - t: 1709-07-08T06:00
+    title: Called back
+    view: { center: [34.5480, 49.6400], size_km: [4.6, 3.6] }
+    body:
+      - "Rehnskiöld gathers the army in a hollow by the Budyshchi wood, out of cannon range: the infantry from the camp's corner, the cavalry from its chase, the left from beyond the redoubts. The Russian dragoons are drawn back to the camp."
+      - "Roos, alone and bleeding, draws his battalions aside to the nearest point of the Yakovtsi wood, where his wounded crawl after him. Of his 21 captains only four are unhurt."
+  - t: 1709-07-08T06:45
+    title: The wait
+    view: { center: [34.5464, 49.6510], size_km: [3, 2.3] }
+    body:
+      - "The king's litter is set down by a little marsh; Piper sits on a drum beside it, and officers come up to congratulate the king on the morning. Lagercrona and Sparre are sent back with the Västmanland regiment and Hielm's dragoons to find Roos. For two hours the army waits. The army has only four guns with it; the rest stayed with the baggage at Pushkarivka."
+  - t: 1709-07-08T07:05
+    title: Roos cut off
+    view: { center: [34.5492, 49.6205], size_km: [2.2, 1.7] }
+    body:
+      - "Peter sends Lieutenant General Rentzel out of the camp with five battalions, and Menshikov with Heinske's five dragoon regiments, against the battalions in the wood. A line of Russian infantry comes at Roos, exchanges salvoes and charges with swords and bayonets: about 400 Swedes fall on the spot. Major General Schlippenbach, riding between Roos and the army, is taken."
+      - "Roos's survivors break south, back over the ground where they had broken up in the night."
+  - t: 1709-07-08T07:30
+    title: The Russians come out
+    view: { center: [34.5575, 49.6447], size_km: [4, 3.1] }
+    body:
+      - "At a council held on horseback Peter decides to give battle in the open. The infantry, already led out onto the camp's flanks, now marches out in front of it and forms two lines: 24 battalions in the first, 18 in the second, half of each regiment in each, with three guns in each gap. Bauer's dragoons take the right wing, Menshikov's the left. Nine battalions stay in the camp under Günther; Golovin takes three to the monastery to open the way to Poltava; Volkonsky's six regiments of dragoons ride off to join Hetman Skoropadsky's Cossacks beyond Tachtaulovo."
+      - "Rehnskiöld rides to the king: the enemy is coming out with his infantry. \"We must go against them.\""
+  - t: 1709-07-08T08:10
+    title: Ten battalions against forty-two
+    view: { center: [34.5506, 49.6461], size_km: [2.6, 2.0] }
+    body:
+      - "The Swedish infantry forms a single line facing east: ten battalions, \"most of them not over 300 men\" (Nils Gyllenstierna), with 75 paces between them and no reserve and no guns, about four thousand men. From the right: the Guard's 1st battalion and grenadiers, Skaraborg, Kalmar, the Guard's 2nd and 3rd, Uppland, Östergötland and Närke-Värmland. The horse stands on both wings, a good way behind."
+      - "Before the line is properly formed it is ordered forward. The Russian guns open with round shot, then canister."
+    facts:
+      - [Swedish line, "about 1,450 m"]
+      - [Russian first line, "about 2,000 m, some 10,000 men"]
+  - t: 1709-07-08T08:25
+    title: The Guard goes in
+    view: { center: [34.5547, 49.6438], size_km: [1.8, 1.4] }
+    body:
+      - "Under canister the Swedes close to 30 or 40 paces \"with good countenance\" before giving their first volley (Tisensten). On the right they break through: the Guard's battalions take the guns before them, the Novgorod regiment's 1st battalion is overrun, and Hallart's men give way. Peter leads the Novgorod regiment's 2nd battalion into the gap in person; his hat is shot through and a musket ball is found in his saddle."
+  - t: 1709-07-08T08:40
+    title: The revolving door
+    view: { center: [34.5533, 49.6456], size_km: [2.2, 1.7] }
+    body:
+      - "The Swedish left has not kept up. Östergötland and Närke-Värmland, lagging and ringed by \"this long enemy line\", break; Russian battalions pour through gaps that have widened to a hundred or two hundred paces and take the right in flank and rear. The Guards and Menshikov's dragoons close in from the north and south."
+      - "The Swedish horse goes in too late: Creutz's squadrons meet canister, Torstensson charges a square with two squadrons of the Nyland horse and is killed, and Hamilton is pushed back onto the Budyshchi wood."
+  - t: 1709-07-08T09:00
+    title: By nine o'clock
+    view: { center: [34.5450, 49.6420], size_km: [3, 2.3] }
+    body:
+      - "\"All of which was over and done in about half an hour and by 9 o'clock\" (Tisensten). The Guard battalions are surrounded and cut down; the Upplanders lie \"in a heap, one upon another\"; of Skaraborg's 500, forty are left. Seven of the ten battalion commanders are dead."
+      - "At a marsh in the wood a cannon shot smashes the king's litter. He is lifted onto a trooper's horse, then onto that of the wounded drabant Giertta, and taken off past the redoubts with three of his 24 guardsmen left. Lewenhaupt rallies men round him: \"Do not forsake your king.\""
+  - t: 1709-07-08T09:20
+    title: Rehnskiöld and Piper taken
+    view: { center: [34.5400, 49.6280], size_km: [6, 9] }
+    body:
+      - "Rehnskiöld, near the redoubt by the Budyshchi wood with a remnant of dragoons, answers Piper's call to rally the fugitives with \"Alles ist verloren\", all is lost. He is taken by the Arkhangelgorod dragoons and hands his sword to Sheremetev. Hamilton and Prince Max of Württemberg are taken. Piper, fearing the Cossacks, rides to Poltava with 93 men and gives himself up to the commandant, Kelin."
+      - "The Russian horse pursues \"as long as the horses could go\"; the infantry halts at the edge of the wood where the Swedes had formed."
+  - t: 1709-07-08T09:30
+    title: The Guards' redoubt
+    view: { center: [34.5740, 49.5930], size_km: [2.6, 2.0] }
+    body:
+      - "Roos, driven south past the king's old quarters and the monastery, finds the way to the siege works barred by a line from the town gate down to the alder marsh. He shuts himself in a Swedish redoubt by the Vorskla with the last of six battalions. Rentzel rings it and sends an officer with terms. They compare watches: \"a little past 9\". Roos asks for two hours."
+      - "Below the town, Kelin's garrison sallies against the siege works; the Swedes hold their trenches after half an hour's fight."
+  - t: 1709-07-08T11:05
+    title: Roos surrenders
+    view: { center: [34.5770, 49.5880], size_km: [1.4, 1.1] }
+    body:
+      - "Rentzel's officer comes back: the army is beaten and in flight, Piper is a prisoner in the town, the field marshal is taken. Roos holds to his two hours, \"so that it was past 11\", and then marches out with about 400 men. Modern accounts put the surrender at half past nine; Roos's own account, with the watches, puts it after eleven."
+  - t: 1709-07-08T12:00
+    title: The field
+    view: { center: [34.5470, 49.6330], size_km: [6, 4.6] }
+    body:
+      - "Peter recalls his infantry and dragoons to the camp. Between twelve and one there is a thanksgiving service and a salute. At his feast in the tent the tsar drinks to his Swedish \"teachers in the art of war\" and gives Rehnskiöld and Prince Max back their swords."
+      - "The Russians counted 9,234 Swedish dead on the field and at the redoubts, and took 2,977 prisoners and 137 colours and standards. Their own loss was 1,345 killed and 3,290 wounded."
+    facts:
+      - [Swedish losses, "about 6,900 killed and wounded and 2,800 captured (General Staff); 9,234 dead counted by the Russians"]
+      - [Russian losses, "1,345 killed, 3,290 wounded (the official list)"]
+  - t: 1709-07-08T13:00
+    title: At the baggage
+    view: { center: [34.4951, 49.5818], size_km: [3, 2.3] }
+    body:
+      - "The king reaches the baggage at Pushkarivka, where the survivors are gathering behind the wagon-laager and its guns. His foot is dressed, and he learns that Piper and Rehnskiöld are gone and that the army is broken. The troops in the siege works come in during the afternoon."
+  - t: 1709-07-08T19:30
+    title: South
+    view: { center: [34.5380, 49.6280], size_km: [10, 13.5] }
+    body:
+      - "Toward evening what is left of the army breaks up and marches south along the Vorskla with its heavy train; Peter sends Golitsyn with the Guards and Bauer with dragoons after it, and Menshikov next day."
+      - "Three days later, at Perevolochna on the Dnieper, the king and Mazepa crossed into Ottoman territory with about 1,500 Swedes and as many Cossacks. The army they left behind, some 14,000 to 16,000 men under Lewenhaupt, surrendered to Menshikov on 11 July. Charles spent five years in the Ottoman Empire; Sweden's day as the great power of the north was over."
+
+weather:
+  text: "No source of the day tells the weather; the sky is drawn clear. A week before, the Cossacks were \"raising clouds of dust from the scorched ground\" (Artamonov). The light is worked out from the sun: sunset 20:07 on 7 July and sunrise 04:01 on 8 July, local mean time; a new moon."
+  source: "research/notes/time-of-day.md; topography.md 5"
+
+notes:
+  - "Dates are Gregorian: 8 July 1709 was 27 June by the Julian calendar the Russians used and 28 June by the Swedish calendar of the time. Times are local mean time."
+  - "The clock follows the early frame (research/notes/time-of-day.md 5): the two Swedish eyewitnesses with watches, Tisensten (the infantry fight over \"by 9 o'clock\") and Roos (\"a little past 9\" when terms were offered), and the Russian hours read as hours begun. Englund (1988) and the English Wikipedia put the Swedish advance at 09:45 and the battle's end before noon; Roos's surrender is often put at 09:30, where his own account gives past 11."
+  - "The redoubts stand at the markers set up in 1909 from the period plans (granite since 1939); they are not excavated. Buturlin's plan of 1819, fitted, puts the same pattern about 500 m east and 250 m south. The woods of that plan are moved with the redoubts to keep the clearing between them; the camp is kept on the bluff (topography.md 2.3-2.5)."
+  - "Numbers follow the Swedish General Staff (1919) for the Swedes and the sources in research/notes/forces.md for the Russians; Artamonov (2020) argues for a much larger Swedish infantry. The division of each army into units, and where each stood between the moments the sources tell, are a sketch. Some regiments are drawn together."
+  - "The order of the final Swedish line follows Englund, as the Swedish and Russian Wikipedias do; Wennerholm put Skaraborg on the far right. Ten battalions are drawn in it, with Västmanland arriving late on the left; Lewenhaupt says twelve."
+  - "The ground is estimated: today's bare-earth elevation (GEDTM30) smoothed over 60 m, with the railway and its cutting across the field, the embankments, the air base, quarries and landfills, ponds and dams, works, and today's woods on the plateau left out (topography.md 4). The floodplain is drawn below 88 m; its arms have moved since."
+
+sources:
+  - { title: "Karolinska krigares dagböcker, vol. 2 (1903): Lyth's diary; the relations of Roos, Tisensten, Öller and Ramsvärd (Project Runeberg)", url: "https://runeberg.org/karolikrig/2/" }
+  - { title: "Karolinska krigares dagböcker, vol. 8 (1913): Nils Gyllenstierna's relation (Project Runeberg)", url: "https://runeberg.org/karolikrig/8/" }
+  - { title: "Axel Gyllenkrok, relations from the wars of Charles XII (Internet Archive)", url: "https://archive.org/details/gyllenkrok-relationer-fran-karl-xiis-krig" }
+  - { title: "Gustavus Adlerfeld, The Military History of Charles XII, vol. 3 (London 1740), with an exact account of the Battle of Pultowa (Internet Archive)", url: "https://archive.org/details/bim_eighteenth-century_the-military-history-of-_adlerfeld-gustavus_1740_3" }
+  - { title: "Poltavskaia bitva 27 iiunia 1709-1909 (1909): Peter's Journal, the official relation and the letters (Internet Archive)", url: "https://archive.org/details/poltavskajabitva170927ijunja190911" }
+  - { title: "The Russian army's day-book before Poltava, Ukrainian Historical Journal", url: "https://nasu-periodicals.org.ua/index.php/uhj/article/download/20666/19682/38471" }
+  - { title: "V. A. Artamonov, Poltavskaia bitva. General'naia bataliia Severnoi voiny 1700-1709 (Moscow 2020)" }
+  - { title: "D. P. Buturlin, plan of the battle of Poltava (1819), BnF, via Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Plan%CA%BA_sra%C5%BEeni%C3%BB_pri_Poltave_me%C5%BEdu_Rossijsko%C3%BB_Armie%C3%BB_pod%CA%BA_predvoditel%CA%B9stvom%CA%BA_Ego_Veli%C4%8Destva_Car%C3%A2_Petra_I%2C_i_%C5%A0vedsko%C3%BB_Armie%C3%BB_pod%CA%BA_na%C4%8Dal%CA%B9stvom%CA%BA_Korol%C3%A2_Karla_XII_-_btv1b53102934m_%281_of_2%29.jpg" }
+  - { title: "Trehubov et al., the Poltava battlefield redoubts, Wiadomości Konserwatorskie 61 (2020)", url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-d2abebc7-6f43-42e0-b147-8915e74ede4a/c/TrehubovK_ExplorationRestoration.pdf" }
+  - { title: "The Great Northern War: Poltava (Tacitus.nu)", url: "https://www.tacitus.nu/gnw/battles/Poltava/Poltava.htm" }
+  - { title: "Slaget vid Poltava (Swedish Wikipedia)", url: "https://sv.wikipedia.org/wiki/Slaget_vid_Poltava" }
+  - { title: "Полтавская битва (Russian Wikipedia)", url: "https://ru.wikipedia.org/wiki/Полтавская_битва" }
+  - { title: "Battle of Poltava (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Poltava" }
+  - { title: "GEDTM30 v1.2, global bare-earth terrain model (OpenLandMap, CC BY 4.0)", url: "https://doi.org/10.5281/zenodo.15689805" }
+  - { title: "OpenStreetMap (ODbL)", url: "https://www.openstreetmap.org/" }
