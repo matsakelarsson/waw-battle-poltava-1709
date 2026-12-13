@@ -5,12 +5,12 @@
 // Russian camp and the ten redoubts, Poltava and the Swedish siege works, the
 // roads of 1709, and the modern works left out of the relief. Writes
 // downloads/geometry.json: { areas, features, excludes }, each a list of YAML
-// flow lines for assemble.mjs, and downloads/wet.json/.bin (the river).
-// Needs downloads/ (fetch.sh).
+// flow lines for tools/research/assemble.mjs, and downloads/wet.json/.bin (the river).
+// Needs downloads/ (tools/research/fetch.sh).
 //   node research/geometry.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { makeGrid } from './grid.mjs';
+import { makeGrid, writeWet } from '../tools/research/grid.mjs';
 
 const here = (f) => fileURLToPath(new URL(f, import.meta.url));
 const json = (f) => JSON.parse(readFileSync(here(f), 'utf8'));
@@ -224,6 +224,5 @@ for (const p of G.polygons(exG, 0.05, 15)) excludes.push(`      - { name: "Moder
 
 writeFileSync(here('downloads/geometry.json'), JSON.stringify({ areas, features, excludes }));
 // The river as a grid, for units.mjs (a unit standing in the river).
-writeFileSync(here('downloads/wet.json'), JSON.stringify({ frame: FRAME, cell: G.CELL, nx: G.NX, ny: G.NY }));
-writeFileSync(here('downloads/wet.bin'), Uint8Array.from(riverG));
+writeWet(G, riverG, here('downloads'));
 console.error(`floodplain ${ha(floodG)} ha, woods ${ha(woodG)} ha, wet ${ha(wetG)} ha, orchards ${ha(orchardG)} ha, grain ${ha(grainG)} ha; excludes ${excludes.length}; areas ${areas.length}, features ${features.length}`);

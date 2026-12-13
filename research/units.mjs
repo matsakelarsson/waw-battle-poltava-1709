@@ -9,20 +9,14 @@
 // six transverse redoubts (the 1909 marker, rebuilt in 2008-09; topography.md
 // 2.4). Times are "HH:MM" on 8 July, or "pHH:MM" on the evening of 7 July.
 //
-// Run by assemble.mjs; prints JSON { units, people } of YAML text, and warns
-// on stderr of a track out of time order or a point in the river.
-import { readFileSync } from 'node:fs';
+// Run by tools/research/assemble.mjs; built and printed with
+// tools/research/tracks.mjs.
+import { fileURLToPath } from 'node:url';
+import { tracks } from '../tools/research/tracks.mjs';
 import { kx, ky } from './dem.mjs';
 
-const warn = (m) => process.stderr.write(m + '\n');
-const minutes = (s) => { const p = s.startsWith('p'), [h, m] = s.replace('p', '').split(':'); return +h * 60 + +m - (p ? 1440 : 0); };
-const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
-const stamp = (m) => (m < 0 ? `1709-07-07T${hhmm(m + 1440)}` : `1709-07-08T${hhmm(m)}`);
-const O = [34.54223, 49.62854];
-const LL = ([x, y]) => [O[0] + x / kx, O[1] + y / ky];
-const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-const bearing = (a, b) => ((Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI + 360) % 360;
-const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const TR = tracks({ origin: [34.54223, 49.62854], kx, ky, day: '1709-07-08' });
+const { minutes, hhmm, LL, M, dist, bearing, add, U, P, unit, where, ev } = TR;
 
 // ---- Places (metres from transverse redoubt 3; topography.md 2.3-2.9).
 const T = [[-453, 177], [-229, 91], [0, 0], [230, -83], [460, -171], [693, -256]];   // transverse redoubts 1-6, west to east
@@ -38,9 +32,6 @@ const TACHTAULOVO = [-1060, 3780];
 
 // ---- Units. pts: [time, [x, y], facing (null: the way it moves), frontage, depth, state, note?, strength?].
 // A frontage or depth left null carries the last one on.
-const units = [];
-const U = (id, side, name, short, type, echelon, strength, commander, pts) => { const u = { id, side, name, short, type, echelon, strength, commander, pts }; units.push(u); return u; };
-const unit = (id) => units.find((u) => u.id === id);
 
 // Battalions in line 8-10 m deep, men ÷ 4 m wide; in column 30 m wide and 45 m a battalion (forces.md § 5).
 const BN_DEPTH = 10;
@@ -779,16 +770,6 @@ U('ua-skoropadsky', 'ru', 'Hetman Skoropadsky\'s Cossacks', 'Skoropadsky', 'cava
 
 // ======================= People =======================
 // [id, name, role, side, track [[time, unit] | [time, [x, y]]], events [[time, kind, text, at?]]]
-const people = [];
-const P = (id, name, role, side, track, events = []) => people.push({ id, name, role, side, track, events });
-/** Where unit `id` is at time t (straight between its points), in metres. */
-function where(id, t) {
-  const u = unit(id), m = minutes(t), pts = u.pts.map((p) => [minutes(p[0]), p[1]]).sort((a, b) => a[0] - b[0]);
-  let i = 0; while (i < pts.length - 1 && pts[i + 1][0] <= m) i++;
-  const [a, b] = [pts[i], pts[i + 1]]; if (!b) return a[1];
-  const k = Math.max(0, Math.min(1, (m - a[0]) / (b[0] - a[0]))); return [a[1][0] + (b[1][0] - a[1][0]) * k, a[1][1] + (b[1][1] - a[1][1]) * k];
-}
-const ev = (t, kind, text, at) => [t, kind, text, typeof at === 'string' ? where(at, t) : at];
 
 // The king's litter: with the Guard, past the redoubts in the horse's track, then with Östergötland; set down by the little marsh in the hollow; on a hillock behind the right wing; smashed at a marsh in the wood as the army broke; on horseback to the baggage.
 const KING_HILL = [-150, 1300];
@@ -904,42 +885,4 @@ P('gunther', 'Ivan Günther', 'Major general, colonel of artillery; the reserve 
 P('aigustov', 'Savva Aigustov', 'Brigadier over the redoubt garrisons', 'ru', [['p20:30', 'ru-l2']]);
 P('skoropadsky', 'Ivan Skoropadsky', 'Hetman of the Cossacks loyal to the tsar', 'ru', [['p20:30', 'ua-skoropadsky']]);
 
-// ---- Print: units (carrying frontage and depth on; a column turning into a line deploys in its last minutes), then people.
-const DEPLOY = 4;
-const wet = (() => { const m = JSON.parse(readFileSync(new URL('downloads/wet.json', import.meta.url), 'utf8')), b = readFileSync(new URL('downloads/wet.bin', import.meta.url));
-  return ([lon, lat]) => { const i = Math.floor(((lon - m.frame.w) / (m.frame.e - m.frame.w)) * m.nx), j = Math.floor(((m.frame.n - lat) / (m.frame.n - m.frame.s)) * m.ny); return i >= 0 && j >= 0 && i < m.nx && j < m.ny && b[j * m.nx + i]; }; })();
-const fmt = ([lon, lat]) => `[${lon.toFixed(5)}, ${lat.toFixed(5)}]`;
-const out = [];
-for (const u of units) {
-  out.push(`  - id: ${u.id}\n    side: ${u.side}\n    name: ${JSON.stringify(u.name)}\n    short: ${JSON.stringify(u.short)}\n    type: ${u.type}\n    echelon: ${u.echelon}\n    strength: ${u.strength}${u.commander ? `\n    commander: ${u.commander}` : ''}\n    track:`);
-  let fr = null, d = null;
-  const pts = u.pts.map(([t, at, facing, f, dd, state, note, strength]) => { if (f != null) fr = f; if (dd != null) d = dd; return { m: minutes(t), at, facing, fr, d, state, note, strength }; });
-  const all = [];
-  pts.forEach((p, i) => {
-    const q = pts[i - 1];
-    if (q && (q.d > q.fr) !== (p.d > p.fr) && p.m - q.m > 2 * DEPLOY) {
-      all.push(q.d > q.fr ? { ...q, m: p.m - DEPLOY, at: p.at, facing: p.facing, state: q.state === 'formed' ? 'moving' : q.state, note: null, strength: null }
-        : { ...p, m: q.m + DEPLOY, at: q.at, facing: q.facing, state: q.state === 'formed' ? 'moving' : q.state, note: null, strength: null });
-    }
-    all.push(p);
-  });
-  all.forEach((p, i) => { const n = all[i + 1]; if (n && p.state === 'formed' && dist(p.at, n.at) > 60) p.state = 'moving'; });
-  all.forEach((p, i) => { if (p.facing == null) { const n = all.slice(i + 1).find((x) => dist(x.at, p.at) > 5); const b = all[i - 1]; p.facing = Math.round(n ? bearing(p.at, n.at) : b ? b.facing : 0); } });
-  let last = -Infinity;
-  for (const p of all) {
-    if (p.m <= last) warn(`${u.id} ${hhmm(((p.m % 1440) + 1440) % 1440)}: out of time order`);
-    last = p.m;
-    const ll = LL(p.at);
-    if (wet(ll) && p.state !== 'gone') warn(`${u.id} ${hhmm(((p.m % 1440) + 1440) % 1440)}: in the river`);
-    out.push(`      - { t: "${stamp(p.m)}", at: ${fmt(ll)}, facing: ${((Math.round(p.facing) % 360) + 360) % 360}, frontage_m: ${Math.round(p.fr)}, depth_m: ${Math.round(p.d)}, state: ${p.state}${p.strength != null ? `, strength: ${p.strength}` : ''}${p.note ? `, note: ${JSON.stringify(p.note)}` : ''} }`);
-  }
-}
-const pout = [];
-for (const p of people) {
-  pout.push(`  - id: ${p.id}\n    name: ${JSON.stringify(p.name)}\n    role: ${JSON.stringify(p.role)}\n    side: ${p.side}\n    track:`);
-  let last = -Infinity;
-  for (const [t, w] of p.track) { if (minutes(t) <= last) warn(`${p.id} ${t}: out of time order`); last = minutes(t); pout.push(`      - { t: "${stamp(minutes(t))}", ${typeof w === 'string' ? `with: ${w}` : `at: ${fmt(LL(w))}`} }`); }
-  if (p.events.length) { pout.push('    events:'); for (const [t, kind, text, at] of p.events) pout.push(`      - { t: "${stamp(minutes(t))}", kind: ${kind}, text: ${JSON.stringify(text)}${at ? `, at: ${fmt(LL(at))}` : ''} }`); }
-}
-console.log(JSON.stringify({ units: out.join('\n'), people: pout.join('\n') }));
-warn(`${units.length} units, ${people.length} people`);
+TR.print({ wet: fileURLToPath(new URL('downloads', import.meta.url)) });

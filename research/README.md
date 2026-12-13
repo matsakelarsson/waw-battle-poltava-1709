@@ -3,12 +3,12 @@
 `downloads/` is git-ignored. Rebuild it with:
 
 ```sh
-sh research/fetch.sh            # fetch what is missing
-REFETCH=1 sh research/fetch.sh  # fetch everything again
+sh tools/research/fetch.sh            # fetch what is missing
+REFETCH=1 sh tools/research/fetch.sh  # fetch everything again
 node research/osm-features.mjs > research/notes/osm-features.geojson
 ```
 
-`fetch.sh` runs each block in `fetch.d/*.sh` in turn. They send the
+`tools/research/fetch.sh` runs each block in `fetch.d/*.sh` in turn. They send the
 User-Agent `battle-map-research/1.0` and stop at the first failed request; the
 header of each block lists what it fetches. Wikipedia answered 429 (too many
 requests) at the end of `forces.sh` and `topography.sh` on 12–13 December
@@ -32,11 +32,10 @@ requests) at the end of `forces.sh` and `topography.sh` on 12–13 December
 | `dem.mjs` | Samples today's ground from Copernicus GLO-30 or (`--dtm`) the GEDTM30 v1.2 bare-earth window that `fetch-dtm` writes to `downloads/topo-dtm.{json,bin}`: `at`, `top`, `low`, `line`, `compare`. Exports the frame and the metres per degree. |
 | `osm-features.mjs` | Writes `notes/osm-features.geojson` from the OpenStreetMap answers (`queries/*.overpassql`). |
 | `fit.mjs`, `fits/` | Fits a period plan's pixels to lon/lat on control points; `fits/ru-1819-1.json` is Buturlin's plan of 1819, from which the woods come. |
-| `grid.mjs` | A raster over the frame and the way back to polygons (from the Hastings battle). |
 | `geometry.mjs` | The ground and features: the Vorskla and its floodplain (below 88 m), the Yakovtsi and Budyshchi woods (moved with the redoubts), the wooded ravines and bluff slopes, the wet stream hollows, orchards and grain, the villages, Poltava and its walls, the old roads (from street names), the churches, the Russian camp and its batteries, the Swedish siege works and baggage, the Guards' redoubt, the six transverse and four forward redoubts, and the modern works left out of the relief. |
-| `units.mjs` | The units and people, in metres east and north of the third transverse redoubt; times are on 8 July, or `pHH:MM` on 7 July; the clock is `time-of-day.md` § 5. |
-| `battle.in.yaml`, `assemble.mjs` | `battle.yaml` is made, not written by hand: `battle.in.yaml` holds everything but the generated parts (`@@EXCLUDES@@`, `@@AREAS@@`, `@@FEATURES@@`, `@@UNITS@@`, `@@PEOPLE@@`), and `node research/assemble.mjs` fills them in. |
-| `check.mjs` | What the build does not check: opposing units close with neither engaged, friendly blocks over each other, fast moves, events far from their person, units in the river, and units formed at a point yet elsewhere at the next. It lists nothing at present. |
+| `units.mjs` | The units and people, built and printed with `tools/research/tracks.mjs`, in metres east and north of the third transverse redoubt; times are on 8 July, or `pHH:MM` on 7 July; the clock is `time-of-day.md` § 5. |
+| `battle.in.yaml` | `battle.yaml` is made, not written by hand: `battle.in.yaml` holds everything but the generated parts (`@@EXCLUDES@@`, `@@AREAS@@`, `@@FEATURES@@`, `@@UNITS@@`, `@@PEOPLE@@`), and `node tools/research/assemble.mjs` fills them in. Each moment's `t:` names the notes it is written from. |
+| `check-allow.txt` | The findings of `npm run tracks` (`tools/check-tracks.mjs`) this battle means; the pre-commit hook and the Pages workflow fail on any other. It lists nothing at present. |
 
 ## What could not be fetched
 
